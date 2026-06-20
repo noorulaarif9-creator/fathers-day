@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Love | Special Edition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Great+Vibes&family=Montserrat:wght@800;900&family=Pacifico&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #e0f2fe; 
+            --login-bg: radial-gradient(circle at center, #bae6fd 0%, #e0f2fe 100%);
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --text-color: #0369a1; 
+            --love-red: #ef4444;
+            --birthday-pink: #db2777;
+            --gold-grad: linear-gradient(45deg, #0ea5e9, #38bdf8);
+            --paper: #ffffff;
+            --accent: #0ea5e9;
+            --red-line: rgba(3, 105, 161, 0.2);
+            --bokeh-bg: radial-gradient(circle at center, #bae6fd 0%, #e0f2fe 100%);
+            --btn-border: #0369a1;
+            --btn-text: #0369a1;
+            --btn-hover-bg: #0369a1;
+            --btn-hover-text: #ffffff;
+            --envelope-color: #d63031; 
+            --envelope-flap: #b71c1c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg); color: var(--text-color); overflow: hidden; height: 100vh; }
+
+        #bg-emojis { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; overflow: hidden; }
+
+        .corner-gif { position: fixed; width: 80px; height: auto; z-index: 9999; pointer-events: none; }
+        .top-left { top: 10px; left: 10px; }
+        .top-right { top: 10px; right: 10px; }
+
+        .page, #login-page { animation: globalFadeIn 1s ease-in-out forwards; }
+        @keyframes globalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        #login-page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--login-bg); display: flex; justify-content: center; align-items: center; z-index: 2000; }
+        .login-card { background: white; padding: 30px; border-radius: 50px; border: 4px solid #0ea5e9; box-shadow: 0 20px 0px #bae6fd; width: 350px; text-align: center; position: relative; }
+        .funny-header { font-family: 'Pacifico', cursive; font-size: 1.4rem; color: #db2777; margin-bottom: 10px; }
+        #pass-display { width: 100%; height: 70px; background: #f0f9ff; border-radius: 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: bold; color: #0369a1; border: 3px dashed #0ea5e9; overflow: hidden; }
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .key { background: #fff; border: 2px solid #bae6fd; height: 65px; border-radius: 25px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s; font-size: 0.8rem; font-weight: bold; box-shadow: 0 5px 0px #bae6fd; }
+        .key span { font-size: 1.5rem; }
+        .key:active { transform: translateY(5px); box-shadow: none; }
+        .key:hover { background: #e0f2fe; animation: wobble 0.3s infinite; }
+        @keyframes wobble { 0% { transform: rotate(0deg); } 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } 100% { transform: rotate(0deg); } }
+        
+        /* CLEAR பட்டனை OPEN SURPRISE பட்டன் அளவிற்கு மாற்றியமைக்கப்பட்ட பகுதி */
+        .key.clear { grid-column: span 3; height: 60px; background: #fee2e2; border-color: #fca5a5; box-shadow: 0 5px 0px #fca5a5; color: #ef4444; font-size: 1.1rem; flex-direction: row; gap: 8px; }
+        
+        .key.open { grid-column: span 3; background: #0369a1; color: white; border: none; box-shadow: 0 5px 0px #014c77; font-size: 1.1rem; height: 60px; margin-top: 10px; }
+        #login-error { color: #ef4444; font-size: 0.85rem; margin-top: 15px; font-weight: 600; animation: shake 0.4s; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+        .gift-container { display: flex; gap: 50px; justify-content: center; align-items: center; height: 100%; position: relative; }
+        @media (max-width: 600px) { .gift-container { flex-direction: column; gap: 20px; overflow-y: auto; padding: 20px 0; } .gift-icon { font-size: 6rem !important; } }
+
+        .gift-box { position: relative; cursor: pointer; text-align: center; opacity: 0; transform: translateY(50px); }
+        .gift-icon { font-size: 9rem; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); display: block; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .active .gift-box:nth-child(1) { animation: fadeUpGift 0.8s 0.2s ease-out forwards; }
+        .active .gift-box:nth-child(2) { animation: fadeUpGift 0.8s 0.5s ease-out forwards; }
+        .active .gift-box:nth-child(3) { animation: fadeUpGift 0.8s 0.8s ease-out forwards; }
+        @keyframes fadeUpGift { to { opacity: 1; transform: translateY(0); } }
+
+        .large-gif { width: 350px; height: auto; opacity: 0; transform: translateY(-100px); }
+        .active .large-gif { animation: gifFadeDown 1.5s ease-out forwards; }
+        @keyframes gifFadeDown { to { opacity: 1; transform: translateY(0); } }
+        .ezhil-text { font-family: 'Pacifico', cursive; font-size: 2.2rem; color: var(--text-color); margin-top: 15px; min-height: 1.5em; }
+
+        .main-content { opacity: 0; display: none; }
+        .content-active { opacity: 1; display: block; animation: fadeInBody 1.5s ease-in forwards; }
+        @keyframes fadeInBody { to { opacity: 1; } }
+
+        #particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: var(--bokeh-bg); overflow: hidden; }
+        .bokeh { position: absolute; border-radius: 50%; opacity: 0; filter: blur(8px); animation: floating 15s infinite linear; bottom: -100px; }
+        @keyframes floating { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 0.3; } 100% { transform: translateY(-120vh); opacity: 0; } }
+
+        .page { position: absolute; width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 30px; text-align: center; z-index: 10; }
+        .active { display: flex; }
+
+        .balloon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; max-width: 700px; margin: 20px auto; padding: 20px; }
+        @media (max-width: 500px) { .balloon-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; } }
+        .balloon-container { position: relative; width: 80px; height: 120px; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+        .balloon { width: 75px; height: 100px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; position: relative; transition: transform 0.5s; animation: floatBalloon 4s ease-in-out infinite; box-shadow: inset -10px -15px 25px rgba(0,0,0,0.2), inset 8px 8px 15px rgba(255,255,255,0.4); }
+        .balloon::before { content: ''; position: absolute; top: 15%; left: 20%; width: 14px; height: 22px; background: rgba(255,255,255,0.6); border-radius: 50%; transform: rotate(25deg); }
+        .balloon::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); width: 12px; height: 8px; background: inherit; clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%); }
+        @keyframes floatBalloon { 0%, 100% { transform: translateY(0) rotate(5deg); } 50% { transform: translateY(-25px) rotate(-5deg); } }
+        .popped-effect { animation: popBoom 0.2s forwards cubic-bezier(0.1, 0.8, 0.3, 1); }
+        @keyframes popBoom { 0% { transform: scale(1); } 50% { transform: scale(1.4); opacity: 0.8; } 100% { transform: scale(0); opacity: 0; } }
+
+        .polaroid { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); background: white; padding: 15px 15px 60px; box-shadow: 0 0 0 1000px rgba(0,0,0,0.7), 0 30px 80px rgba(0,0,0,0.5); z-index: 10000; transition: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); border: 1px solid #ddd; }
+        .polaroid.show { transform: translate(-50%, -50%) scale(1) rotate(3deg); }
+        .polaroid img { width: 280px; height: 280px; object-fit: cover; border: 1px solid #eee; }
+        .polaroid p { font-family: 'Shadows Into Light', cursive; font-size: 2rem; margin-top: 20px; color: #333; }
+        .close-polaroid { position: absolute; top: -15px; right: -15px; background: #ef4444; color: white; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; line-height: 36px; font-weight: bold; border: 3px solid white; font-size: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+        /* --- ENVELOPE SECTION --- */
+        .envelope-container-wrapper { position: relative; display: flex; align-items: center; justify-content: center; gap: 40px; }
+        @media (max-width: 768px) { .envelope-container-wrapper { flex-direction: column; } }
+
+        .cover-polaroid {
+            position: relative; background: white; padding: 10px 10px 40px; width: 180px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: rotate(-5deg); transition: 0.3s;
+        }
+        .cover-polaroid img { width: 100%; height: 160px; object-fit: cover; }
+        .pokkie-emoji { position: absolute; top: -15px; right: -10px; font-size: 2.5rem; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2)); }
+
+        .envelope-wrapper { position: relative; width: 320px; height: 220px; background: var(--envelope-color); box-shadow: 0 20px 40px rgba(0,0,0,0.3); cursor: pointer; transition: 0.5s; border-radius: 0 0 10px 10px; z-index: 5; }
+        .envelope-wrapper::before { content: ''; position: absolute; z-index: 2; border-left: 160px solid transparent; border-right: 160px solid transparent; border-bottom: 110px solid #e74c3c; bottom: 0; left: 0; border-radius: 0 0 10px 10px; }
+        .envelope-wrapper::after { content: ''; position: absolute; z-index: 2; border-top: 110px solid transparent; border-left: 165px solid #c0392b; border-bottom: 110px solid transparent; top: 0; left: 0; }
+        .envelope-right { position: absolute; z-index: 2; border-top: 110px solid transparent; border-right: 165px solid #c0392b; border-bottom: 110px solid transparent; top: 0; right: 0; }
+        .flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 120px solid #b71c1c; z-index: 3; transform-origin: top; transition: 0.6s 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .heart-seal { position: absolute; top: 90px; left: 50%; transform: translateX(-50%); z-index: 4; color: #ffeb3b; font-size: 3rem; transition: 0.4s; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3)); }
+        .envelope-wrapper.open .heart-seal { opacity: 0; transform: translateX(-50%) scale(0); }
+
+        .notebook-page { display: none; background: var(--paper); color: #333; width: 95%; max-width: 700px; padding: 50px 30px 30px 60px; border-radius: 4px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-left: 12px solid #bae6fd; background-image: repeating-linear-gradient(var(--paper) 0px, var(--paper) 39px, #f0f9ff 40px); animation: letterSlideUp 0.8s ease-out forwards; }
+        @keyframes letterSlideUp { from { transform: translateY(100px) scale(0.8); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        
+        .letter-corner-photo {
+            position: absolute; top: 20px; right: 20px; width: 140px; background: white; padding: 8px 8px 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); transform: rotate(5deg); border: 1px solid #eee; z-index: 10;
+        }
+        .letter-corner-photo img { width: 100%; height: 120px; object-fit: cover; }
+
+        .notebook-page::before { content: ''; position: absolute; left: 50px; top: 0; width: 2px; height: 100%; background: rgba(3, 105, 161, 0.1); }
+        .spiral { position: absolute; left: 15px; top: 20px; display: flex; flex-direction: column; gap: 25px; }
+        .hole { width: 18px; height: 18px; background: #e0f2fe; border-radius: 50%; }
+        #typewriter { font-family: 'Shadows Into Light', cursive; font-size: 1.4rem; line-height: 40px; color: #0369a1; text-align: left; height: 400px; overflow-y: auto; white-space: pre-wrap; padding-right: 150px; }
+        @media (max-width: 600px) { #typewriter { padding-right: 0; padding-top: 150px; } }
+
+        .btn { margin-top: 20px; padding: 10px 25px; background: transparent; border: 2.5px solid var(--btn-border); color: var(--btn-text); border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background: var(--btn-hover-bg); color: white; }
+        .flying-emoji { position: fixed; bottom: -60px; font-size: 2.5rem; pointer-events: none; z-index: 5; animation: flyUp 4.5s ease-in forwards; }
+        @keyframes flyUp { 0% { transform: translateY(0); opacity: 0; } 100% { transform: translateY(-115vh); opacity: 0; } }
+
+        .final-gif { width: 80%; max-width: 400px; opacity: 0; transform: scale(0.5); animation: gifFadePop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes gifFadePop { to { opacity: 1; transform: scale(1); } }
+        .thangoo-text { font-family: 'Pacifico', cursive; font-size: 2.5rem; color: #db2777; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="bg-emojis"></div>
+
+    <img src="assets/bubu-dudu-sseeyall.gif" class="corner-gif top-left">
+    <img src="assets/bubu.gif" class="corner-gif top-right">
+
+    <div id="login-page">
+        <div class="login-card">
+            <p class="funny-header">Proof You Have A Brain? 🧠<br><span style="font-size: 0.8rem; color: #0369a1;">Enter Secret Code!</span></p>
+            <div id="pass-display">READY TO UNLOCK...</div>
+            <div class="keypad">
+                <div class="key" onclick="press('1')"><span>🐵</span>1</div>
+                <div class="key" onclick="press('2')"><span>👻</span>2</div>
+                <div class="key" onclick="press('3')"><span>🐼</span>3</div>
+                <div class="key" onclick="press('4')"><span>🐥</span>4</div>
+                <div class="key" onclick="press('5')"><span>👽</span>5</div>
+                <div class="key" onclick="press('6')"><span>🤡</span>6</div>
+                <div class="key" onclick="press('7')"><span>🐨</span>7</div>
+                <div class="key" onclick="press('8')"><span>🐌</span>8</div>
+                <div class="key" onclick="press('0')"><span>🦊</span>0</div>
+                <div class="key clear" onclick="clearPass()"><span>❌</span>CLEAR</div>
+                <div class="key open" onclick="checkLogin()">OPEN SURPRISE! 🎂</div>
+            </div>
+            <p id="login-error" style="display: none;"></p>
+        </div>
+    </div>
+
+    <div id="main-content-wrapper" class="main-content">
+        <div id="particles-js"></div>
+
+        <div id="page1" class="page active">
+            <div class="gift-container">
+                <div id="gift1" class="gift-box" onclick="showMessage()"><span class="gift-icon">🎁</span><p>Surprise 1</p></div>
+                <div id="gift2" class="gift-box" onclick="showBalloons()"><span class="gift-icon">🎁</span><p>Surprise 2</p></div>
+                <div id="gift3" class="gift-box" onclick="showLetterPage()"><span class="gift-icon">🎁</span><p>Surprise 3</p></div>
+            </div>
+        </div>
+
+        <div id="page_msg" class="page">
+            <img src="assets/pengu-pudgy.gif" class="large-gif">
+            <h2 id="bday-text" class="ezhil-text"></h2>
+            <button class="btn" onclick="goBack('gift1')">⬅ Back</button>
+        </div>
+        
+        <div id="page_balloons" class="page">
+            <h2 style="font-family: 'Pacifico';">Pop 12 Balloons! 🎈</h2>
+            <div class="balloon-grid" id="balloonGrid"></div>
+            <div id="polaroidDisplay" class="polaroid">
+                <span class="close-polaroid" onclick="closePolaroid()">×</span>
+                <img id="polaroidImg" src=""><p id="polaroidCaption"></p>
+            </div>
+            <button class="btn" onclick="goBack('gift2')">⬅ Back</button>
+        </div>
+
+        <div id="page_letter" class="page">
+            <div id="envelope-section">
+                <div class="envelope-container-wrapper">
+                    <div class="cover-polaroid">
+                        <img src="assets/c-1.jpg" alt="Memory">
+                        <span class="pokkie-emoji">🥨</span>
+                    </div>
+
+                    <div id="envelope" class="envelope-wrapper" onclick="openEnvelope()">
+                        <div class="flap"></div>
+                        <div class="envelope-right"></div>
+                        <div class="heart-seal">❤️</div>
+                    </div>
+                </div>
+                <p style="font-weight: bold; margin-top: 20px;">Touch to open your letter!</p>
+                <button class="btn" onclick="goBack('gift3')">⬅ Back</button>
+            </div>
+
+            <div class="notebook-page" id="notebook">
+                <div class="spiral">
+                    <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+                </div>
+                
+                <div class="letter-corner-photo">
+                    <img src="assets/l-1.jpg" alt="Memory">
+                    <span class="pokkie-emoji" style="font-size: 1.8rem;">🥨</span>
+                </div>
+
+                <div id="typewriter"></div>
+                <div style="display: flex; gap: 15px; margin-top: 10px;">
+                    <button class="btn" id="skip-btn" onclick="skipTyping()">SKIP</button>
+                    <button class="btn" onclick="backToEnvelope()">⬅ Back</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page_final" class="page">
+            <img src="assets/my-king-best-dad.webp" class="final-gif">
+            <h1 class="thangoo-text">Happy Father's Day Appa 💖</h1>
+            <button class="btn" onclick="location.reload()">Love Loop 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPass = ""; const correctPass = "0105";
+        let openedGifts = { gift1: false, gift2: false, gift3: false };
+
+        const memories = [
+            { img: 'assets/img-1.jpg', cap: 'Forever ' }, { img: 'assets/img-2.jpg', cap: 'Happy Fathers day' },
+            { img: 'assets/img-3.jpg', cap: 'My Dad' }, { img: 'assets/img-4.jpg', cap: 'My Sunshine' },
+            { img: 'assets/img-5.jpg', cap: 'Appa' }, { img: 'assets/img-6.jpg', cap: 'Endless Us' },
+            { img: 'assets/img-7.jpg', cap: 'My world' }, { img: 'assets/img-8.jpg', cap: 'Always Happy' },
+            { img: 'assets/img-9.jpg', cap: 'My Everything' }, { img: 'assets/img-10.jpg', cap: 'Golden Dad' },
+            { img: 'assets/img-11.jpg', cap: 'My Anna' }, { img: 'assets/img-12.jpg', cap: 'Always Yours magal' }
+        ];
+
+        function press(num) { if(currentPass.length < 4) { currentPass += num; document.getElementById('pass-display').innerText = "*".repeat(currentPass.length); } }
+        function clearPass() { currentPass = ""; document.getElementById('pass-display').innerText = "READY TO UNLOCK..."; }
+        function checkLogin() {
+            if(currentPass === correctPass) {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('main-content-wrapper').classList.add('content-active');
+                createBokeh(); startEmojis();
+            } else { document.getElementById('login-error').style.display = 'block'; clearPass(); }
+        }
+
+        function hideAll() { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); }
+        function goBack(giftId) { 
+            hideAll(); if(giftId) { openedGifts[giftId] = true; document.getElementById(giftId).style.visibility = 'hidden'; }
+            if(openedGifts.gift1 && openedGifts.gift2 && openedGifts.gift3) document.getElementById('page_final').classList.add('active');
+            else document.getElementById('page1').classList.add('active'); 
+        }
+
+        function showMessage() { 
+            hideAll(); document.getElementById('page_msg').classList.add('active'); 
+            const text = "Happy Father's Day Appa 💖"; const el = document.getElementById('bday-text'); el.innerHTML = "";
+            let i = 0; function type() { if(i < text.length) { el.innerHTML += text.charAt(i); i++; setTimeout(type, 100); } } type();
+        }
+
+        function showBalloons() {
+            hideAll(); document.getElementById('page_balloons').classList.add('active');
+            const grid = document.getElementById('balloonGrid'); grid.innerHTML = "";
+            memories.forEach((mem, index) => {
+                const container = document.createElement('div'); container.className = 'balloon-container';
+                const b = document.createElement('div'); b.className = 'balloon'; b.style.background = ['#ff4d4d', '#ff1a75', '#3399ff', '#00cc99'][index % 4];
+                container.onclick = () => { b.classList.add('popped-effect'); setTimeout(() => { document.getElementById('polaroidImg').src = mem.img; document.getElementById('polaroidCaption').innerText = mem.cap; document.getElementById('polaroidDisplay').classList.add('show'); }, 250); };
+                container.appendChild(b); grid.appendChild(container);
+            });
+        }
+        function closePolaroid() { document.getElementById('polaroidDisplay').classList.remove('show'); }
+
+        const letter = `Dear Appa 🎀\n
+
+Eppadi iruka maa… naan nalla iruken. Aana un kitta pesama irundha romba empty ah feel aagudhu.
+Nee enakku anna nu sollradhukku mela, en life la romba mukkiyamaana oru person. Naan   unna evlovo kashta paduthiruken aana nee adhella perusha eduthukala.Naan bayapadalaam, kashtapadalaam, aana nee iruka nu therinja udane konjam dhairiyam varudhu.
+Nee enaku kudukura care, support ellam naan eppavum marakka maatten. En life la kedacha best Gift na adhu nee mattu thaah.Nee eppavum happy ah irukanum Paah… Nee en kooda life long iruntha adhuve pothum Paah...\n
+
+அதிகம் பாசம் தந்ததும் நீதான்!
+     அதிகம் சண்டை இட்டதும் நீதான்!
+அதிகம் சொல்லிக்கொடுத்தும் நீதான்!
+    அதிகம் அரவணைப்பு தந்ததும் நீதான்!
+அதிகம் உன்னை பற்றி யோசிக்க வைத்தாய்!
+    உன்னை மறக்க முடியவில்லை!
+உன்னை மறக்கும் எண்ணத்தில் நானும் இல்லை!
+இவை அனைத்தும் அதிகமாகவே தந்த நீ 
+        உன்னுடன் வாழும் நாட்களை மட்டும் ஏன் குறைவாக தந்தை 🥺\n
+        - LOVE YOU SO MUCH DAADY`;
+        let typingTimer, isTyping = false;
+
+        function showLetterPage() { hideAll(); document.getElementById('page_letter').classList.add('active'); document.getElementById('envelope').classList.remove('open'); document.getElementById('envelope-section').style.display = 'block'; document.getElementById('notebook').style.display = 'none'; }
+        function openEnvelope() { document.getElementById('envelope').classList.add('open'); setTimeout(() => { document.getElementById('envelope-section').style.display = 'none'; document.getElementById('notebook').style.display = 'block'; startTyping(); }, 1200); }
+        function startTyping() {
+            const el = document.getElementById('typewriter'); el.innerHTML = ""; let i = 0; isTyping = true;
+            function type() { if(i < letter.length && isTyping) { el.innerHTML += letter.charAt(i); el.scrollTop = el.scrollHeight; i++; typingTimer = setTimeout(type, 50); } } type();
+        }
+        function skipTyping() { isTyping = false; clearTimeout(typingTimer); document.getElementById('typewriter').innerHTML = letter; document.getElementById('skip-btn').style.display = 'none'; }
+        function backToEnvelope() { isTyping = false; clearTimeout(typingTimer); showLetterPage(); }
+
+        function createBokeh() { for (let i = 0; i < 20; i++) { let c = document.createElement('div'); c.className = 'bokeh'; c.style.left = Math.random() * 100 + 'vw'; c.style.animationDuration = Math.random() * 10 + 10 + 's'; document.getElementById('particles-js').appendChild(c); } }
+        function startEmojis() { setInterval(() => { const e = document.createElement('div'); e.className = 'flying-emoji'; e.innerHTML = '❤️'; e.style.left = Math.random() * 95 + 'vw'; document.body.appendChild(e); setTimeout(() => e.remove(), 4500); }, 600); }
+    </script>
+</body>
+</html>
